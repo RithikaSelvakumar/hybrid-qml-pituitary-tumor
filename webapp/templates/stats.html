@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Statistics{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Accuracy &amp; training statistics</h1>
+  <p class="muted">Loaded from your saved <code>history.json</code> files next to each checkpoint.</p>
+</section>
+
+<section class="panel" id="stats-panel">
+  <p class="loading" id="stats-loading">Loading metrics…</p>
+  <div id="stats-content" class="hidden"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", loadStatsPage);
+</script>
+{% endblock %}

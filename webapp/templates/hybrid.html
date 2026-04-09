@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Hybrid QML{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Hybrid QML prediction</h1>
+  <p class="muted">Model checkpoint: <code>{{ ckpt_name }}</code></p>
+</section>
+
+<section class="panel upload-panel">
+  <div class="dropzone" id="dropzone-hybrid" data-endpoint="/api/predict/hybrid">
+    <input type="file" id="file-hybrid" accept="image/png,image/jpeg,image/jpg" hidden />
+    <p class="dropzone-text"><strong>Drop an MRI image here</strong> or click to browse</p>
+    <p class="dropzone-hint">PNG or JPG · preprocessed same as training (64×64 grayscale)</p>
+  </div>
+  <div id="result-hybrid" class="result hidden" aria-live="polite"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    setupDropzone("dropzone-hybrid", "file-hybrid", "result-hybrid", "hybrid");
+  });
+</script>
+{% endblock %}

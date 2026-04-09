@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{ title }}{% endblock %} | QML Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">◈</span>
+        <span class="logo-text">Hybrid QML</span>
+        <span class="logo-sub">Brain MRI</span>
+      </a>
+      <nav class="nav">
+        <a href="/" class="nav-link {% if active == 'home' %}active{% endif %}">Home</a>
+        <a href="/hybrid" class="nav-link {% if active == 'hybrid' %}active{% endif %}">Hybrid QML</a>
+        <a href="/classical" class="nav-link {% if active == 'classical' %}active{% endif %}">Classical CNN</a>
+        <a href="/stats" class="nav-link {% if active == 'stats' %}active{% endif %}">Statistics</a>
+      </nav>
+    </div>
+  </header>
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>Pituitary vs. no-tumor binary classification · Educational demo</p>
+  </footer>
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

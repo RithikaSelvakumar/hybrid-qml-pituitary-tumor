@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1 class="hero-title">Pituitary Tumor Detection</h1>
+  <p class="hero-lead">Hybrid quantum–classical and classical CNN models trained on MRI slices. Upload an image on either prediction page, or review accuracy curves and metrics on Statistics.</p>
+  <div class="cards">
+    <a href="/hybrid" class="card card-q">
+      <span class="card-icon">⚛</span>
+      <h2>Hybrid QML</h2>
+      <p>CNN features → variational quantum circuit → classifier</p>
+      <span class="card-cta">Open →</span>
+    </a>
+    <a href="/classical" class="card card-c">
+      <span class="card-icon">▣</span>
+      <h2>Classical CNN</h2>
+      <p>Pure convolutional baseline for comparison</p>
+      <span class="card-cta">Open →</span>
+    </a>
+    <a href="/stats" class="card card-s">
+      <span class="card-icon">📊</span>
+      <h2>Statistics</h2>
+      <p>Best test accuracy, epochs, loss / accuracy curves</p>
+      <span class="card-cta">Open →</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

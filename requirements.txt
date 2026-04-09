@@ -1,0 +1,15 @@
+torch
+torchvision
+pennylane
+pennylane-qiskit
+qiskit
+numpy
+scikit-learn
+matplotlib
+opencv-python
+Pillow
+tqdm
+fastapi
+uvicorn[standard]
+python-multipart
+jinja2

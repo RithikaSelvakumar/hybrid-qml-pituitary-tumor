@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Classical CNN{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Classical CNN prediction</h1>
+  <p class="muted">Model checkpoint: <code>{{ ckpt_name }}</code></p>
+</section>
+
+<section class="panel upload-panel">
+  <div class="dropzone" id="dropzone-classical" data-endpoint="/api/predict/classical">
+    <input type="file" id="file-classical" accept="image/png,image/jpeg,image/jpg" hidden />
+    <p class="dropzone-text"><strong>Drop an MRI image here</strong> or click to browse</p>
+    <p class="dropzone-hint">PNG or JPG · same preprocessing as hybrid pipeline</p>
+  </div>
+  <div id="result-classical" class="result hidden" aria-live="polite"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    setupDropzone("dropzone-classical", "file-classical", "result-classical", "classical");
+  });
+</script>
+{% endblock %}
